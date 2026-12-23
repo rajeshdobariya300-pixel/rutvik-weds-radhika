@@ -503,6 +503,7 @@ footer .nim-village{font-size:clamp(.78rem,1.35vw,.95rem);color:var(--h-gold-hi)
   <div class="gate-inner">
     <p class="kk" data-i18n="kk"></p>
     <p class="om" data-i18n="ganesh"></p>
+    <p class="om" style="margin-top:.2rem" data-i18n="khodiyar"></p>
     <h1 class="gnames gu-disp"><span data-i18n="groom"></span> &amp; <span data-i18n="bride"></span></h1>
     <button class="open-btn" id="openBtn" data-i18n="open"></button>
     <p class="hint" data-i18n="hint"></p>
@@ -569,6 +570,7 @@ footer .nim-village{font-size:clamp(.78rem,1.35vw,.95rem);color:var(--h-gold-hi)
     <svg class="mandala" id="mandala" viewBox="-200 -200 400 400" aria-hidden="true"></svg>
     <div class="hero-c" id="heroC">
       <p class="om seq" style="--i:0" data-i18n="ganesh"></p>
+      <p class="om seq" style="--i:0;margin-top:.2rem" data-i18n="khodiyar"></p>
       <h2 class="names gu-disp" id="names"></h2>
       <p class="invite seq" style="--i:3" data-i18n="invite"></p>
       <div class="scratch seq" style="--i:4" id="scratch">
@@ -761,6 +763,7 @@ const WEDDING = {
 const STR = {
   kk:{en:"wedding invitation",gu:"લગ્ન કંકોત્રી",hi:"विवाह निमंत्रण"},
   ganesh:{en:"॥ Shri Ganeshaya Namah ॥",gu:"॥ શ્રી ગણેશાય નમઃ ॥",hi:"॥ श्री गणेशाय नमः ॥"},
+  khodiyar:{en:"॥ Aai Shri Khodiyar Maa ॥",gu:"॥ આઈ શ્રી ખોડિયાર માઁ ॥",hi:"॥ आई श्री खोडियार माँ ॥"},
   groom:{en:"Rutvik",gu:"ઋત્વિક",hi:"रुत्विक"},
   groom_fam:{en:"Dobariya family",gu:"ડોબરીયા પરિવાર",hi:"डोबरिया परिवार"},
   bride:{en:"Radhika",gu:"રાધિકા",hi:"राधिका"},
@@ -805,8 +808,8 @@ const STR = {
   ed_mandap:{en:"With sacred chants, divine blessings, and the warmth of our loved ones, we begin the auspicious journey towards forever.",gu:"પવિત્ર મંત્રોચ્ચાર, વડીલોના આશીર્વાદ અને સ્વજનોની હૂંફ સાથે શુભ મંડપ મુહૂર્ત.",hi:"पवित्र मंत्रोच्चार और अपनों के आशीर्वाद के साथ शुभ मंडप मुहूर्त।"},
   ev_haldi:{en:"Haldi & Pithi",gu:"હલ્દી અને પીઠી",hi:"हल्दी और पीठी"},
   ed_haldi:{en:"Wrapped in turmeric, showered with blessings, and painted in the colours of tradition, let the wedding celebrations begin!",gu:"હળદરના રંગે રંગાઈ, વડીલોના આશીર્વાદ સાથે લગ્નોત્સવની શુભ શરૂઆત!",hi:"हल्दी के रंगों और अपनों के आशीर्वाद के साथ विवाह उत्सव की शुभ शुरुआत!"},
-  ev_garba:{en:"Garba & Sangeet",gu:"ગરબા અને સંગીત સંધ્યા",hi:"गरबा और संगीत संध्या"},
-  ed_garba:{en:"Dhol beats, Garba feet, and memories to keep!",gu:"ઢોલના તાલે, ગરબાની રમઝટ અને યાદગાર પળો!",hi:"ढोल की थाप, गरबा की धुन और यादगार पल!"},
+  ev_garba:{en:"Raas & Sangeet",gu:"રાસ અને સંગીત સંધ્યા",hi:"रास और संगीत संध्या"},
+  ed_garba:{en:"Dhol beats, Raas feet, and memories to keep!",gu:"ઢોલના તાલે, રાસની રમઝટ અને યાદગાર પળો!",hi:"ढोल की थाप, रास की धुन और यादगार पल!"},
   ev_carnival:{en:"Haldi Carnival",gu:"હલ્દી કાર્નિવલ",hi:"हल्दी कार्निवल"},
   ed_carnival:{en:"Step into a vibrant Haldi Carnival filled with floral showers, festive colours, joyful vibes, and endless masti!",gu:"ફૂલોની વર્ષા, ઉત્સવના રંગો, આનંદ અને મસ્તીથી ભરપૂર હલ્દી કાર્નિવલ!",hi:"फूलों की बारिश, उत्सव के रंगों और मस्ती से भरा शानदार हल्दी कार्निवल!"},
   ev_jaan:{en:"Jaan Prasthan",gu:"જાન પ્રસ્થાન",hi:"बरात प्रस्थान"},
