@@ -174,6 +174,7 @@ body.opened .seq{animation:rise 1.1s var(--ease) forwards;animation-delay:calc(v
 .hero .om{color:var(--h-gold-hi);font-size:1.1rem}
 .names{font-size:clamp(3.6rem,15vw,8.6rem);line-height:1.08;margin:1rem 0 .8rem;font-weight:400}
 .names .nm{display:block;white-space:nowrap}
+.names .fam{display:block;font-family:var(--body);font-size:clamp(.82rem,2.2vw,1.05rem);letter-spacing:.08em;color:var(--hero-ink);opacity:.86;margin:.12rem 0 .22rem}
 .names .amp{display:block;font-size:.36em;line-height:1.4;font-family:var(--hand);color:var(--h-gold-hi)}
 .ch{display:inline-block;color:var(--h-gold-hi);text-shadow:0 3px 24px rgba(0,0,0,.35);opacity:0;transform:translateY(-50px) rotate(-10deg)}
 body.opened .ch{animation:drop .9s cubic-bezier(.3,1.6,.5,1) forwards,glint 7s ease-in-out infinite;animation-delay:calc(var(--d) + 1.7s),calc(var(--d) + 4s)}
@@ -743,7 +744,9 @@ const STR = {
   kk:{en:"wedding invitation",gu:"લગ્ન કંકોત્રી",hi:"विवाह निमंत्रण"},
   ganesh:{en:"॥ Shri Ganeshaya Namah ॥",gu:"॥ શ્રી ગણેશાય નમઃ ॥",hi:"॥ श्री गणेशाय नमः ॥"},
   groom:{en:"Rutvik",gu:"ઋત્વિક",hi:"रुत्विक"},
+  groom_fam:{en:"Dobariya family",gu:"ડોબરીયા પરિવાર",hi:"डोबरिया परिवार"},
   bride:{en:"Radhika",gu:"રાધિકા",hi:"राधिका"},
+  bride_fam:{en:"Patoliya family",gu:"પટોળીયા પરિવાર",hi:"पटोलिया परिवार"},
   ini_m:{en:"R",gu:"ઋ",hi:"रु"},
   ini_s:{en:"R",gu:"રા",hi:"रा"},
   mono:{en:"R ✦ R",gu:"ઋ ✦ રા",hi:"रु ✦ रा"},
@@ -1032,12 +1035,12 @@ function setLang(l){
 
 /* ================= Hero ================= */
 function renderNames(){
-  const parts = [[t("groom"),"nm"],["&","amp"],[t("bride"),"nm"]];
+  const parts = [[t("groom"),"nm",t("groom_fam")],["&","amp",""],[t("bride"),"nm",t("bride_fam")]];
   let d = 0;
-  $("#names").innerHTML = parts.map(([p,c]) => {
+  $("#names").innerHTML = parts.map(([p,c,fam]) => {
     const chunks = lang === "en" ? [...p] : [p];
     const html = chunks.map(ch => `<span class="ch" style="--d:${(d += .08).toFixed(2)}s">${ch}</span>`).join("");
-    d += .2; return `<span class="${c}">${html}</span>`;
+    d += .2; return `<span class="${c}">${html}</span>${fam ? `<span class="fam">(${fam})</span>` : ""}`;
   }).join("");
 }
 function toran(el, n){
