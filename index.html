@@ -249,7 +249,7 @@ body[data-lang="gu"] .story-text .ini{font-family:'Rasa',serif;font-weight:600}
 #story{overflow:hidden}
 .story-grid{--sp:0;--off:50px;max-width:460px;width:100%;margin:0 auto;padding:0 8px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(.25rem,1.5vw,1rem)}
 .state{aspect-ratio:3/4;border-radius:999px 999px 8px 8px;display:grid;place-items:end center;padding-bottom:11%;position:relative;overflow:hidden;border:2px solid var(--h-gold);box-shadow:0 14px 30px rgba(60,5,10,.25)}
-.state .scene{position:absolute;inset:0;width:100%;height:100%}
+.state .scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
 .scene .kite{transform-box:fill-box;transform-origin:50% 100%;animation:kite 3.2s ease-in-out infinite alternate}
 .scene .kite:nth-of-type(2n){animation-duration:2.6s;animation-delay:-1s}
 @keyframes kite{from{transform:translate(-2px,1px) rotate(-6deg)}to{transform:translate(3px,-3px) rotate(6deg)}}
@@ -1176,8 +1176,8 @@ const Scratch = (function(){
     <rect y="186" width="150" height="14" fill="#5a0b18"/>
     ${Array.from({length:16},(_,i)=>`<path d="M${i*10} 200L${i*10+5} 189L${i*10+10} 200Z" fill="#f1cc72"/>`).join("")}
   </svg>`;
-  $(".state.guj").insertAdjacentHTML("afterbegin", guj);
-  $(".state.mah").insertAdjacentHTML("afterbegin", mah);
+  $(".state.guj").insertAdjacentHTML("afterbegin", `<img class="scene" src="photos/rutvik.jpg" alt="Rutvik" loading="lazy" decoding="async">`);
+  $(".state.mah").insertAdjacentHTML("afterbegin", `<img class="scene" src="photos/radhika.jpg" alt="Radhika" loading="lazy" decoding="async">`);
 })();
 
 /* ================= Countdown ================= */
