@@ -264,6 +264,9 @@ body[data-lang="gu"] .story-text .ini{font-family:'Rasa',serif;font-weight:600}
 .scene .fl{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1s ease-in-out infinite alternate}
 .state.guj{transform:translateX(calc((1 - var(--sp)) * var(--off) * -1)) rotate(calc(-6deg + var(--sp) * 4deg))}
 .state.mah{transform:translateX(calc((1 - var(--sp)) * var(--off))) rotate(calc(6deg - var(--sp) * 4deg))}
+.story-col{display:flex;flex-direction:column;align-items:center;gap:.65rem;min-width:0}
+.story-col .state{width:100%}
+.person-lbl{display:inline-block;font-size:clamp(.85rem,2.4vw,1.08rem);white-space:nowrap;color:var(--h-gold-hi);text-shadow:0 1px 3px rgba(0,0,0,.6);padding:.28em .9em;text-align:center;background:#4a0812;border:1px solid var(--h-gold-hi);border-radius:999px;box-shadow:0 4px 12px rgba(60,5,10,.22)}
 .state span{position:relative;font-size:clamp(.72rem,2.3vw,1rem);white-space:nowrap;max-width:92%;color:var(--h-gold-hi);text-shadow:0 1px 3px rgba(0,0,0,.6);padding:.3em .7em;text-align:center;background:#4a0812;border:1px solid var(--h-gold-hi);border-radius:999px;box-shadow:0 0 0 3px rgba(74,8,18,.85)}
 .state.guj{background:#6e0f1e}
 .state.mah{background:#8b3a1f}
@@ -440,10 +443,12 @@ footer .nim-side:last-child{text-align:left}
 footer .nim-amp{font-family:var(--hand);font-size:1.4rem;color:var(--h-gold-hi);line-height:1}
 footer .nim-label{font-family:var(--hand);font-size:1.15rem;color:var(--h-gold-hi);opacity:.85;margin:0 0 .35rem}
 footer .nim-name{font-size:clamp(.88rem,1.55vw,1.12rem);line-height:1.6;margin:0;white-space:nowrap}
+footer .nim-village{font-size:clamp(.78rem,1.35vw,.95rem);color:var(--h-gold-hi);opacity:.82;margin:.25rem 0 0;white-space:nowrap}
 @media (max-width:700px){
   footer .nim-sides{grid-template-columns:1fr;gap:.5rem}
   footer .nim-side:first-child,footer .nim-side:last-child{text-align:center}
   footer .nim-name{font-size:clamp(.82rem,3.6vw,1.05rem)}
+  footer .nim-village{font-size:clamp(.76rem,3.2vw,.92rem)}
 }
 
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:48}
@@ -595,7 +600,10 @@ footer .nim-name{font-size:clamp(.88rem,1.55vw,1.12rem);line-height:1.6;margin:0
         <p class="note story-note" data-i18n="story_note"></p>
       </div>
       <div class="story-grid" id="storyGrid">
-        <div class="state guj"><span class="gu-disp" data-i18n="groom"></span></div>
+        <div class="story-col">
+          <div class="state guj"></div>
+          <span class="gu-disp person-lbl" data-i18n="groom"></span>
+        </div>
         <svg class="knot reveal" viewBox="0 0 100 160" aria-hidden="true">
           <path class="band" d="M0 72C14 66 28 78 44 72" stroke="#d9a740" stroke-width="6" fill="none" stroke-linecap="round"/>
           <path class="band" d="M100 72C86 66 72 78 56 72" stroke="#c8102e" stroke-width="6" fill="none" stroke-linecap="round"/>
@@ -609,7 +617,10 @@ footer .nim-name{font-size:clamp(.88rem,1.55vw,1.12rem);line-height:1.6;margin:0
           </g>
           <g class="ktr"><ellipse cx="50" cy="73" rx="7" ry="8.5" fill="#d9a740" stroke="#8a5c12" stroke-width="1.4"/><path d="M44 70Q50 74 56 70M44 76Q50 80 56 76" stroke="#8a5c12" stroke-width="1.1" fill="none"/><circle cx="50" cy="73" r="1.8" fill="#c8102e"/></g>
         </svg>
-        <div class="state mah"><span class="gu-disp" data-i18n="bride"></span></div>
+        <div class="story-col">
+          <div class="state mah"></div>
+          <span class="gu-disp person-lbl" data-i18n="bride"></span>
+        </div>
       </div>
     </div>
   </section>
@@ -674,11 +685,13 @@ footer .nim-name{font-size:clamp(.88rem,1.55vw,1.12rem);line-height:1.6;margin:0
         <div class="nim-side">
           <p class="nim-name gu-disp" data-i18n="nim_1"></p>
           <p class="nim-name gu-disp" data-i18n="nim_2"></p>
+          <p class="nim-village" data-i18n="nim_groom_village"></p>
         </div>
         <span class="nim-amp" aria-hidden="true">&amp;</span>
         <div class="nim-side">
           <p class="nim-name gu-disp" data-i18n="nim_3"></p>
           <p class="nim-name gu-disp" data-i18n="nim_4"></p>
+          <p class="nim-village" data-i18n="nim_bride_village"></p>
         </div>
       </div>
     </div>
@@ -836,6 +849,8 @@ const STR = {
   nim_2:{en:"Dobariya Gitaben Gordhanbhai",gu:"ડોબરીયા ગીતાબેન ગોરધનભાઈ",hi:"डोबरिया गीताबेन गोरधनभाई"},
   nim_3:{en:"Patoliya Kishorbhai Ravjibhai",gu:"પટોળીયા કિશોરભાઈ રવજીભાઈ",hi:"पटोलिया किशोरभाई रवजीभाई"},
   nim_4:{en:"Patoliya Kanchanben Kishorbhai",gu:"પટોળીયા કંચનબેન કિશોરભાઈ",hi:"पटोलिया कंचनबेन किशोरभाई"},
+  nim_groom_village:{en:"(Galath, Junagadh)",gu:"(ગળથ, જૂનાગઢ)",hi:"(गलथ, जूनागढ़)"},
+  nim_bride_village:{en:"(Dhundhiya Pipaliya, Amreli)",gu:"(ધુંધિયા પીપળીયા, અમરેલી)",hi:"(धुंधिया पीपलिया, अमरेली)"},
   contact:{en:"For any help, call",gu:"કોઈ પણ મદદ માટે સંપર્ક કરો:",hi:"किसी भी सहायता के लिए कॉल करें:"},
   title:{en:"Rutvik & Radhika’s wedding",gu:"ઋત્વિક અને રાધિકાના લગ્ન",hi:"रुत्विक और राधिका का विवाह"}
 };
