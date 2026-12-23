@@ -722,10 +722,10 @@ const WEDDING = {
   events: [
     { key:"geet",     date:"2027-02-20", time:"20:00", ...RIVERA },
     { key:"ring",     date:"2027-02-21", time:"08:00", ...SIDDH_GANESH },
-    { key:"mandap",   date:"2027-02-21", time:"14:00", ...SIDDH_GANESH },
+    { key:"mandap",   date:"2027-02-21", time:"14:00", ...SIDDH_GANESH, dress:{en:"Dress Code: Green",gu:"ડ્રેસ કોડ: લીલો",hi:"ड्रेस कोड: हरा"}, dots:["#22c55e"] },
     { key:"haldi",    date:"2027-02-21", time:"17:00", ...SIDDH_GANESH },
     { key:"garba",    date:"2027-02-21", time:"20:00", ...SIDDH_GANESH },
-    { key:"carnival", date:"2027-02-22", time:"08:00", ...SIDDH_GANESH, dress:{en:"Dress Code: Yellow & Sky Blue",gu:"ડ્રેસ કોડ: પીળો અને સ્કાય બ્લુ",hi:"ड्रेस कोड: पीला और स्काई ब्लू"} },
+    { key:"carnival", date:"2027-02-22", time:"08:00", ...SIDDH_GANESH, dress:{en:"Dress Code: Yellow & Sky Blue",gu:"ડ્રેસ કોડ: પીળો અને સ્કાય બ્લુ",hi:"ड्रेस कोड: पीला और स्काई ब्लू"}, dots:["#facc15","#38bdf8"] },
     { key:"jaan",     date:"2027-02-22", time:"16:00", ...SIDDH_GANESH },
     { key:"hast",     date:"2027-02-22", time:"21:00", ...SIDDH_GANESH }
   ],
@@ -1314,7 +1314,7 @@ function renderEvents(){
       <div class="card">
         <p class="when-m">${ds}, ${ts}</p>
         ${ILL[e.key] || (e.key==="carnival" ? ILL.haldi : "")}
-        <h3 class="gu-disp">${t("ev_"+e.key)}</h3>${e.dress ? `<div class="dress-badge"><span class="dress-dot y"></span><span class="dress-dot b"></span>${pick(e.dress)}</div>` : ""}
+        <h3 class="gu-disp">${t("ev_"+e.key)}</h3>${e.dress ? `<div class="dress-badge"${e.key==="mandap" ? ' style="background:rgba(34,197,94,.14);border-color:rgba(34,197,94,.38)"' : ""}>${(e.dots||[]).map(c=>`<span class="dress-dot" style="background:${c}"></span>`).join("")}${pick(e.dress)}</div>` : ""}
         ${STR["ed_"+e.key] ? `<p class="desc">${t("ed_"+e.key)}</p>` : ""}
         <div class="meta"><div>${pin}<span><strong>${e.venue ? pick(e.venue) : t("venue_tba")}</strong>${e.address ? `<br><span class="addr">${typeof e.address === "string" ? e.address : pick(e.address)}</span>` : ""}</span></div></div>
         <div class="acts">${e.map ? `<a class="btn" href="${e.map}" target="_blank" rel="noopener">${pin} ${t("map")}</a>` : ""}<a class="btn" href="${gcal(e)}" target="_blank" rel="noopener">${calI} ${t("cal")}</a></div>
