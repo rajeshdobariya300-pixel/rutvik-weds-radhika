@@ -189,15 +189,10 @@ body.opened .ch{animation:drop .9s cubic-bezier(.3,1.6,.5,1) forwards,glint 7s e
 .bell{position:absolute;right:7%;z-index:4;width:56px;background:none;border:0;padding:0;transform-origin:50% 0}
 .bell.ring{animation:swing 2.2s cubic-bezier(.3,.1,.3,1)}
 @keyframes swing{10%{transform:rotate(24deg)}25%{transform:rotate(-18deg)}40%{transform:rotate(12deg)}55%{transform:rotate(-8deg)}70%{transform:rotate(4deg)}85%{transform:rotate(-2deg)}}
-.bell-note{position:absolute;top:calc(254px + env(safe-area-inset-top,0px));right:calc(7% - 27px);width:110px;z-index:4;color:var(--h-gold-hi);text-align:center;transform:none;pointer-events:none;transition:opacity .6s}
-.bell-note span{display:block}
-.bell-note svg{margin:2px auto 0;transform:none}
+.bell-note{position:absolute;top:calc(206px + env(safe-area-inset-top,0px));right:calc(7% + 50px);z-index:4;color:var(--h-gold-hi);text-align:right;transform:rotate(-6deg);pointer-events:none;transition:opacity .6s}
+.bell-note svg{margin-left:auto;margin-top:-6px;transform:scaleX(-1)}
 .bell-note.hide{opacity:0}
-@media (max-width:600px){
-  .bell{right:10%;width:46px}
-  .bell-note{top:calc(270px + env(safe-area-inset-top,0px));right:calc(10% - 32px);font-size:1rem}
-  .hero .om{margin-left:0;margin-right:72px}
-}
+@media (max-width:600px){.bell{right:5%;width:46px}.bell-note{top:calc(186px + env(safe-area-inset-top,0px));right:calc(5% + 34px);font-size:1rem}}
 .cue{position:absolute;bottom:calc(3.2rem + env(safe-area-inset-bottom,0px));left:50%;translate:-50% 0;z-index:3;color:var(--h-gold-hi);animation:bob 2s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(8px)}}
 
@@ -576,7 +571,7 @@ footer .nim-village{font-size:clamp(.72rem,1.2vw,.86rem);color:var(--h-gold-hi);
         <circle cx="28" cy="180" r="5" fill="#7B1426"/>
       </svg>
     </button>
-    <div class="bell-note note" id="bellNote"><span data-i18n="ring"></span><svg width="24" height="28" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v22m-8-8 8 8 8-8"/></svg></div>
+    <div class="bell-note note" id="bellNote"><span data-i18n="ring"></span><svg width="60" height="34" viewBox="0 0 60 34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 30C14 6 34 4 52 8M44 2l9 6-8 6"/></svg></div>
     <svg class="mandala" id="mandala" viewBox="-200 -200 400 400" aria-hidden="true"></svg>
     <div class="hero-c" id="heroC">
       <p class="om seq" style="--i:0" data-i18n="ganesh"></p>
