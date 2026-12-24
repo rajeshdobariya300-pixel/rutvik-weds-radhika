@@ -322,6 +322,11 @@ body[data-lang="gu"] .story-text .ini{font-family:'Rasa',serif;font-weight:600}
 .meta div{display:flex;gap:.55rem;align-items:flex-start}
 .meta svg{flex:none;margin-top:.4rem;color:var(--gold)}
 .addr{color:var(--muted)}
+.location-tabs{display:flex;gap:.45rem;margin-top:.7rem}
+.location-tab{border:1px solid var(--gold);border-radius:999px;padding:.3rem .9rem;background:transparent;color:var(--gold);font:inherit;font-size:.9rem;cursor:pointer}
+.location-tab[aria-selected="true"]{background:var(--gold);color:var(--surface)}
+.geet-panel[hidden]{display:none}
+.geet-panel .acts{margin-top:.65rem}
 .acts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
 .btn{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--gold);color:var(--gold);background:transparent;padding:.45rem 1.1rem;border-radius:999px;text-decoration:none;min-height:44px;font-size:1rem;transition:background .3s,color .3s,transform .2s}
 .btn:hover{background:var(--gold);color:var(--surface)}
@@ -443,12 +448,12 @@ footer .nim-side:last-child{text-align:left}
 footer .nim-amp{font-family:var(--hand);font-size:1.4rem;color:var(--h-gold-hi);line-height:1}
 footer .nim-label{font-family:var(--hand);font-size:1.15rem;color:var(--h-gold-hi);opacity:.85;margin:0 0 .35rem}
 footer .nim-name{font-size:clamp(.88rem,1.55vw,1.12rem);line-height:1.6;margin:0;white-space:nowrap}
-footer .nim-village{font-size:clamp(.78rem,1.35vw,.95rem);color:var(--h-gold-hi);opacity:.82;margin:.25rem 0 0;white-space:nowrap}
+footer .nim-village{font-size:clamp(.72rem,1.2vw,.86rem);color:var(--h-gold-hi);opacity:.82;margin:.25rem 0 0;white-space:nowrap}
 @media (max-width:700px){
   footer .nim-sides{grid-template-columns:1fr;gap:.5rem}
   footer .nim-side:first-child,footer .nim-side:last-child{text-align:center}
   footer .nim-name{font-size:clamp(.82rem,3.6vw,1.05rem)}
-  footer .nim-village{font-size:clamp(.76rem,3.2vw,.92rem)}
+  footer .nim-village{font-size:clamp(.7rem,3vw,.84rem)}
 }
 
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:48}
@@ -722,7 +727,12 @@ const WEDDING = {
   contact: "+91 70969 30865",
   story: null,
   events: [
-    { key:"geet",     date:"2027-02-20", time:"20:00", ...RIVERA },
+    { key:"geet",     date:"2027-02-20", time:"20:00", ...RIVERA,
+      locations:[
+        {person:"groom",venue:RIVERA.venue,address:RIVERA.address,map:RIVERA.map},
+        {person:"bride",address:"D/304 Govindji Residency, VT nagar Circle, navjivan hotel, surat.",map:"https://maps.app.goo.gl/Yo9DiXMMNQLtvixa8?g_st=ac"}
+      ]
+    },
     { key:"ring",     date:"2027-02-21", time:"08:00", ...SIDDH_GANESH },
     { key:"mandap",   date:"2027-02-21", time:"14:00", ...SIDDH_GANESH, dress:{en:"Dress Code: Green",gu:"ડ્રેસ કોડ: લીલો",hi:"ड्रेस कोड: हरा"}, dots:["#22c55e"] },
     { key:"haldi",    date:"2027-02-21", time:"17:00", ...SIDDH_GANESH },
@@ -1306,6 +1316,27 @@ $("#chips").addEventListener("click", e => {
   const tl = $("#timeline").getBoundingClientRect(), hb = $(".bar").offsetHeight + $("#chips").offsetHeight;
   if (tl.top < hb) smoothTo(scrollY + tl.top - hb - 16);
 });
+$("#timeline").addEventListener("click", e => {
+  const tab = e.target.closest(".location-tab");
+  if (!tab) return;
+  const card = tab.closest(".card");
+  card.querySelectorAll(".location-tab").forEach(button => {
+    button.setAttribute("aria-selected", button === tab ? "true" : "false");
+  });
+  card.querySelectorAll(".geet-panel").forEach(panel => {
+    panel.hidden = panel.dataset.locationPanel !== tab.dataset.locationTab;
+  });
+});
+function renderGeetLocations(locations){
+  return `<div class="location-tabs" role="tablist" aria-label="Geet Gunjan locations">${locations.map((loc,i) =>
+    `<button class="location-tab" id="geet-tab-${i}" type="button" role="tab" aria-controls="geet-panel-${i}" aria-selected="${i===0}" data-location-tab="${i}">${t(loc.person)}</button>`
+  ).join("")}</div>${locations.map((loc,i) =>
+    `<div class="geet-panel" id="geet-panel-${i}" role="tabpanel" aria-labelledby="geet-tab-${i}" data-location-panel="${i}"${i===0?"":" hidden"}>
+      <div class="meta"><div>${pin}<span>${loc.venue?`<strong>${pick(loc.venue)}</strong><br>`:""}<span class="addr">${loc.address?(typeof loc.address==="string"?loc.address:pick(loc.address)):""}</span></span></div></div>
+      ${loc.map?`<div class="acts"><a class="btn" href="${loc.map}" target="_blank" rel="noopener">${pin} ${t("map")}</a></div>`:""}
+    </div>`
+  ).join("")}`;
+}
 function renderEvents(){
   const tl = $("#timeline");
   tl.innerHTML = `<div class="tl-line" aria-hidden="true"></div><div class="tl-fill" aria-hidden="true"></div>` + WEDDING.events.map((e,i) => [e,i]).filter(([e]) => DAY === "all" || e.date === DAY).map(([e,i]) => {
@@ -1319,8 +1350,7 @@ function renderEvents(){
         ${ILL[e.key] || (e.key==="carnival" ? ILL.haldi : "")}
         <h3 class="gu-disp">${t("ev_"+e.key)}</h3>${e.dress ? `<div class="dress-badge"${e.key==="mandap" ? ' style="background:rgba(34,197,94,.14);border-color:rgba(34,197,94,.38)"' : e.key==="garba" ? ' style="background:rgba(244,166,140,.16);border-color:rgba(244,166,140,.45)"' : ""}>${(e.dots||[]).map(c=>`<span class="dress-dot" style="background:${c}"></span>`).join("")}${pick(e.dress)}</div>` : ""}
         ${STR["ed_"+e.key] ? `<p class="desc">${t("ed_"+e.key)}</p>` : ""}
-        <div class="meta"><div>${pin}<span><strong>${e.venue ? pick(e.venue) : t("venue_tba")}</strong>${e.address ? `<br><span class="addr">${typeof e.address === "string" ? e.address : pick(e.address)}</span>` : ""}</span></div></div>
-        <div class="acts">${e.map ? `<a class="btn" href="${e.map}" target="_blank" rel="noopener">${pin} ${t("map")}</a>` : ""}<a class="btn" href="${gcal(e)}" target="_blank" rel="noopener">${calI} ${t("cal")}</a></div>
+        ${e.locations ? `${renderGeetLocations(e.locations)}<div class="acts"><a class="btn" href="${gcal(e)}" target="_blank" rel="noopener">${calI} ${t("cal")}</a></div>` : `<div class="meta"><div>${pin}<span><strong>${e.venue ? pick(e.venue) : t("venue_tba")}</strong>${e.address ? `<br><span class="addr">${typeof e.address === "string" ? e.address : pick(e.address)}</span>` : ""}</span></div></div><div class="acts">${e.map ? `<a class="btn" href="${e.map}" target="_blank" rel="noopener">${pin} ${t("map")}</a>` : ""}<a class="btn" href="${gcal(e)}" target="_blank" rel="noopener">${calI} ${t("cal")}</a></div>`}
       </div></li>`;
   }).join("");
   observe($$(".ev:not(.in)"));
