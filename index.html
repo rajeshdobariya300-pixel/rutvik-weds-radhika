@@ -92,8 +92,8 @@ body[data-lang="gu"] .gu-disp{font-family:'Rasa',serif;font-weight:600}
 .gate .diyas{display:flex;justify-content:center;gap:2.2rem;margin:1.4rem 0 .4rem}
 .gate .langs{display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap}
 .gate .gate-langs{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 7%);z-index:4;padding:0 1rem;transition:opacity .5s}
-.gate .gate-langs .lang-btn{background:rgba(22,54,110,.88);border-color:rgba(240,204,115,.55);min-height:40px;padding:.3rem .9rem}
-.gate .gate-langs .lang-btn[aria-pressed="true"]{background:var(--h-gold-hi);color:#3A0A12}
+.gate .gate-langs .lang-btn{background:var(--door);border-color:var(--h-gold-hi);color:var(--hero-ink);min-height:40px;padding:.3rem .9rem}
+.gate .gate-langs .lang-btn[aria-pressed="true"]{background:var(--h-gold-hi);color:var(--hero-bg)}
 .gate.open .gate-langs{opacity:0;pointer-events:none}
 .gate.open .gate-inner{opacity:0;transform:scale(.92) translateY(-20px);pointer-events:none}
 .gate.open .door.l{animation:doorL 2.4s cubic-bezier(.55,0,.35,1) .15s forwards}
@@ -996,18 +996,6 @@ const Audio = (function(){
       bp.type = "bandpass"; bp.frequency.value = 1100; bp.Q.value = 1.6;
       g.gain.setValueAtTime(.0001,tm); g.gain.exponentialRampToValueAtTime(.18,tm+.08); g.gain.setTargetAtTime(.0001,tm+.55,.12);
       o.connect(bp); bp.connect(g); out(g,.5); o.start(tm); o.stop(tm+1.2); },
-    elephant(){ if (!ok()) return; const tm = ctx.currentTime;
-      const o = ctx.createOscillator(), o2 = ctx.createOscillator(), bp = ctx.createBiquadFilter(), g = ctx.createGain();
-      o.type = "sawtooth"; o2.type = "triangle";
-      o.frequency.setValueAtTime(170,tm); o.frequency.exponentialRampToValueAtTime(520,tm+.32); o.frequency.setTargetAtTime(330,tm+.38,.18); o.frequency.exponentialRampToValueAtTime(180,tm+1.45);
-      o2.frequency.setValueAtTime(85,tm); o2.frequency.exponentialRampToValueAtTime(260,tm+.32); o2.frequency.exponentialRampToValueAtTime(95,tm+1.45);
-      bp.type = "bandpass"; bp.frequency.setValueAtTime(780,tm); bp.frequency.exponentialRampToValueAtTime(1250,tm+.32); bp.frequency.exponentialRampToValueAtTime(620,tm+1.45); bp.Q.value = 1.2;
-      g.gain.setValueAtTime(.0001,tm); g.gain.exponentialRampToValueAtTime(.22,tm+.07); g.gain.setTargetAtTime(.12,tm+.38,.22); g.gain.exponentialRampToValueAtTime(.0001,tm+1.55);
-      o.connect(bp); o2.connect(bp); bp.connect(g); out(g,.55); o.start(tm); o2.start(tm); o.stop(tm+1.58); o2.stop(tm+1.58);
-      const s = ctx.createBufferSource(), sf = ctx.createBiquadFilter(), sg = ctx.createGain(); s.buffer = noise;
-      sf.type = "bandpass"; sf.frequency.value = 1500; sf.Q.value = .8;
-      sg.gain.setValueAtTime(.0001,tm+.18); sg.gain.exponentialRampToValueAtTime(.09,tm+.28); sg.gain.exponentialRampToValueAtTime(.0001,tm+1.2);
-      s.connect(sf); sf.connect(sg); out(sg,.35); s.start(tm+.18); s.stop(tm+1.22); }
   };
 })();
 
@@ -1631,7 +1619,7 @@ document.addEventListener("visibilitychange", () => { if (document.hidden){ Audi
 /* ================= Open the doors ================= */
 $("#openBtn").addEventListener("click", () => {
   const gate = $("#gate"); gate.classList.add("open"); document.body.classList.add("opened");
-  if (store.get("muted") !== "1"){ Audio.play(); setSnd(true); setTimeout(() => Audio.elephant(), 120); setTimeout(() => Audio.bell(), 300); } else setSnd(false);
+  if (store.get("muted") !== "1"){ Audio.play(); setSnd(true); setTimeout(() => Audio.bell(), 300); } else setSnd(false);
   setTimeout(() => { FX.shower(40); FX.rain(); }, 700);
   setTimeout(() => { gate.classList.add("gone"); gate.setAttribute("aria-hidden","true"); Scratch.paint(); Rangoli.size(); layoutTL(); }, 2700);
 }, {once:true});
