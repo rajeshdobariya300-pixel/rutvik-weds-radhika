@@ -204,6 +204,9 @@ body.opened .ch{animation:drop .9s cubic-bezier(.3,1.6,.5,1) forwards,glint 7s e
 
 /* ===== Section heads ===== */
 section.s{padding:5.5rem 0;position:relative;overflow-x:hidden;overflow-x:clip}
+.section-prayers{text-align:center;color:var(--maroon);font-family:var(--body);font-size:clamp(.82rem,2vw,1rem);line-height:1.6;margin:0 0 2.2rem;grid-column:1/-1}
+.section-prayers p{margin:.08rem 0}
+section.blessings .section-prayers{color:var(--h-gold-hi)}
 main{overflow-x:hidden;overflow-x:clip}
 .story-wrap>*{min-width:0}
 .head{margin-bottom:2.6rem;text-align:center}
@@ -587,6 +590,7 @@ footer .nim-village{font-size:clamp(.78rem,1.35vw,.95rem);color:var(--h-gold-hi)
 
   <section class="s cd reveal" id="countdown">
     <div class="wrap">
+      <div class="section-prayers"><p data-i18n="ganesh"></p><p data-i18n="khodiyar"></p></div>
       <div class="head reveal"><h2 class="sec-title gu-disp" data-i18n="cd_title"></h2><svg class="swash" viewBox="0 0 230 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 14C40 4 70 20 112 10S180 4 226 12"/></svg></div>
       <div class="units" id="units"></div>
       <p class="note cd-note" data-i18n="cd_note"></p>
@@ -596,6 +600,7 @@ footer .nim-village{font-size:clamp(.78rem,1.35vw,.95rem);color:var(--h-gold-hi)
 
   <section class="s" id="story">
     <div class="wrap story-wrap">
+      <div class="section-prayers"><p data-i18n="ganesh"></p><p data-i18n="khodiyar"></p></div>
       <div>
         <div class="head left reveal"><h2 class="sec-title gu-disp" data-i18n="story_title"></h2><svg class="swash" viewBox="0 0 230 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12C50 20 90 2 130 10S200 18 226 6"/></svg></div>
         <p class="story-text" id="storyText"></p>
@@ -631,6 +636,7 @@ footer .nim-village{font-size:clamp(.78rem,1.35vw,.95rem);color:var(--h-gold-hi)
 
   <section class="s events" id="events">
     <div class="wrap">
+      <div class="section-prayers"><p data-i18n="ganesh"></p><p data-i18n="khodiyar"></p></div>
       <div class="head reveal"><h2 class="sec-title gu-disp" data-i18n="ev_title"></h2><svg class="swash" viewBox="0 0 230 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 14C40 4 70 20 112 10S180 4 226 12"/></svg><p class="sub" data-i18n="ev_sub"></p></div>
       <div class="chips" id="chips" role="group" aria-label="Show events for a day"></div>
       <ol class="tl" id="timeline"></ol>
@@ -639,6 +645,7 @@ footer .nim-village{font-size:clamp(.78rem,1.35vw,.95rem);color:var(--h-gold-hi)
 
   <section class="s" id="games">
     <div class="wrap game">
+      <div class="section-prayers"><p data-i18n="ganesh"></p><p data-i18n="khodiyar"></p></div>
       <div>
         <div class="head left reveal"><h2 class="sec-title gu-disp" data-i18n="mh_title"></h2><svg class="swash" viewBox="0 0 230 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12C50 20 90 2 130 10S200 18 226 6"/></svg><p class="sub" data-i18n="mh_intro"></p></div>
         <div class="gstat"><span class="note" id="tries"></span><button class="btn" id="hintBtn" hidden data-i18n="mh_hint"></button><button class="btn" id="againBtn" hidden data-i18n="again"></button></div>
@@ -652,6 +659,7 @@ footer .nim-village{font-size:clamp(.78rem,1.35vw,.95rem);color:var(--h-gold-hi)
 
   <section class="s" id="rangoli-s">
     <div class="wrap rg">
+      <div class="section-prayers"><p data-i18n="ganesh"></p><p data-i18n="khodiyar"></p></div>
       <div class="rg-canvas"><canvas id="rangoli" aria-label="Rangoli drawing area"></canvas></div>
       <div>
         <div class="head left reveal"><h2 class="sec-title gu-disp" data-i18n="rg_title"></h2><svg class="swash" viewBox="0 0 230 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 14C40 4 70 20 112 10S180 4 226 12"/></svg><p class="sub" data-i18n="rg_intro"></p></div>
@@ -663,6 +671,7 @@ footer .nim-village{font-size:clamp(.78rem,1.35vw,.95rem);color:var(--h-gold-hi)
 
   <section class="s gallery" id="gallery">
     <div class="wrap">
+      <div class="section-prayers"><p data-i18n="ganesh"></p><p data-i18n="khodiyar"></p></div>
       <div class="head reveal"><h2 class="sec-title gu-disp" data-i18n="gal_title"></h2><svg class="swash" viewBox="0 0 230 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12C50 20 90 2 130 10S200 18 226 6"/></svg></div>
       <div class="gal" id="gal"></div>
       <p class="note gal-note" data-i18n="gal_flip"></p>
@@ -671,6 +680,7 @@ footer .nim-village{font-size:clamp(.78rem,1.35vw,.95rem);color:var(--h-gold-hi)
 
   <section class="s blessings" id="blessings">
     <div class="wrap">
+      <div class="section-prayers"><p data-i18n="ganesh"></p><p data-i18n="khodiyar"></p></div>
       <div class="head reveal"><h2 class="sec-title gu-disp" data-i18n="bl_title"></h2><svg class="swash" viewBox="0 0 230 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 14C40 4 70 20 112 10S180 4 226 12"/></svg><p class="sub" data-i18n="bl_intro"></p></div>
       <div class="diyarow" id="diyaRow" aria-hidden="true"></div>
       <div class="acts c"><button class="btn solid" id="lightBtn" data-i18n="light"></button><a class="btn" id="waBtn" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg><span data-i18n="wa"></span></a></div>
@@ -802,7 +812,7 @@ const STR = {
   ev_sub:{en:"We would love to have you with us at every ceremony.",gu:"દરેક પ્રસંગમાં આપની હાજરી અમારા માટે અમૂલ્ય છે.",hi:"हर समारोह में आपकी उपस्थिति हमें अत्यंत प्रसन्न करेगी।"},
   ev_geet:{en:"Geet Gunjan",gu:"ગીત ગુંજન",hi:"गीत गुंजन"},
   ed_geet:{en:"An evening of traditional wedding songs and joyful family melodies.",gu:"પરિવાર સાથે લગ્નગીતો અને મધુર સૂરોની સાંજ.",hi:"परिवार के साथ पारंपरिक विवाह गीतों और मधुर धुनों की शाम।"},
-  ev_ring:{en:"Ring Ceremony",gu:"ચાંદલા વિધિ",hi:"सगाई समारोह"},
+  ev_ring:{en:"Ring Ceremony",gu:"ચાંદલા વિધિ (સગાઈ)",hi:"सगाई समारोह"},
   ed_ring:{en:"With the exchange of rings, Rutvik and Radhika promise a lifetime of love, trust, and togetherness.",gu:"બંને પરિવારોની હાજરીમાં ઋત્વિક અને રાધિકા એકબીજાને વીંટી પહેરાવી જીવનભરના સાથનું વચન આપશે.",hi:"दोनों परिवारों की उपस्थिति में रुत्विक और राधिका अंगूठी पहनाकर जीवन भर के साथ का वादा करेंगे।"},
   ev_mandap:{en:"Mandap Muhurat",gu:"મંડપ મુહૂર્ત",hi:"मंडप मुहूर्त"},
   ed_mandap:{en:"With sacred chants, divine blessings, and the warmth of our loved ones, we begin the auspicious journey towards forever.",gu:"પવિત્ર મંત્રોચ્ચાર, વડીલોના આશીર્વાદ અને સ્વજનોની હૂંફ સાથે શુભ મંડપ મુહૂર્ત.",hi:"पवित्र मंत्रोच्चार और अपनों के आशीर्वाद के साथ शुभ मंडप मुहूर्त।"},
@@ -852,8 +862,8 @@ const STR = {
   nim_2:{en:"Dobariya Gitaben Gordhanbhai",gu:"ડોબરીયા ગીતાબેન ગોરધનભાઈ",hi:"डोबरिया गीताबेन गोरधनभाई"},
   nim_3:{en:"Patoliya Kishorbhai Ravjibhai",gu:"પટોળીયા કિશોરભાઈ રવજીભાઈ",hi:"पटोलिया किशोरभाई रवजीभाई"},
   nim_4:{en:"Patoliya Kanchanben Kishorbhai",gu:"પટોળીયા કંચનબેન કિશોરભાઈ",hi:"पटोलिया कंचनबेन किशोरभाई"},
-  nim_groom_village:{en:"(Galath, Junagadh)",gu:"(ગળથ, જૂનાગઢ)",hi:"(गलथ, जूनागढ़)"},
-  nim_bride_village:{en:"(Dhundhiya Pipaliya, Amreli)",gu:"(ઢુંઢિયા પીપળીયા, અમરેલી)",hi:"(धुंधिया पीपलिया, अमरेली)"},
+  nim_groom_village:{en:"(Village) (Galath, Junagadh)",gu:"(Village) (ગળથ, જૂનાગઢ)",hi:"(Village) (गलथ, जूनागढ़)"},
+  nim_bride_village:{en:"(Village) (Dhundhiya Pipaliya, Amreli)",gu:"(Village) (ઢુંઢિયા પીપળીયા, અમરેલી)",hi:"(Village) (धुंधिया पीपलिया, अमरेली)"},
   contact:{en:"For any help, call",gu:"કોઈ પણ મદદ માટે સંપર્ક કરો:",hi:"किसी भी सहायता के लिए कॉल करें:"},
   title:{en:"Rutvik & Radhika’s wedding",gu:"ઋત્વિક અને રાધિકાના લગ્ન",hi:"रुत्विक और राधिका का विवाह"}
 };
