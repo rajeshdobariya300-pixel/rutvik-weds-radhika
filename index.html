@@ -192,7 +192,11 @@ body.opened .ch{animation:drop .9s cubic-bezier(.3,1.6,.5,1) forwards,glint 7s e
 .bell-note{position:absolute;top:calc(206px + env(safe-area-inset-top,0px));right:calc(7% + 50px);z-index:4;color:var(--h-gold-hi);text-align:right;transform:rotate(-6deg);pointer-events:none;transition:opacity .6s}
 .bell-note svg{margin-left:auto;margin-top:-6px;transform:scaleX(-1)}
 .bell-note.hide{opacity:0}
-@media (max-width:600px){.bell{right:5%;width:46px}.bell-note{top:calc(186px + env(safe-area-inset-top,0px));right:calc(5% + 34px);font-size:1rem}}
+@media (max-width:600px){
+  .bell{right:2%;width:46px}
+  .bell-note{top:calc(186px + env(safe-area-inset-top,0px));right:calc(2% + 34px);font-size:1rem}
+  .hero .om{margin-left:0;margin-right:72px}
+}
 .cue{position:absolute;bottom:calc(3.2rem + env(safe-area-inset-bottom,0px));left:50%;translate:-50% 0;z-index:3;color:var(--h-gold-hi);animation:bob 2s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(8px)}}
 
