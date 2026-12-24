@@ -91,9 +91,13 @@ body[data-lang="gu"] .gu-disp{font-family:'Rasa',serif;font-weight:600}
 .gate .hint{margin-top:1rem;font-size:.95rem;opacity:.8}
 .gate .diyas{display:flex;justify-content:center;gap:2.2rem;margin:1.4rem 0 .4rem}
 .gate .langs{display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap}
-.gate .gate-langs{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 7%);z-index:4;padding:0 1rem;transition:opacity .5s}
-.gate .gate-langs .lang-btn{background:var(--door);border-color:var(--h-gold-hi);color:var(--hero-ink);min-height:40px;padding:.3rem .9rem}
-.gate .gate-langs .lang-btn[aria-pressed="true"]{background:var(--h-gold-hi);color:var(--hero-bg)}
+.gate .gate-langs{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 4.5%);z-index:4;padding:0 1rem;display:flex;flex-direction:column;align-items:center;gap:.55rem;transition:opacity .5s}
+.gate .gate-langs-label{font-family:var(--body);font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--h-gold-hi);text-shadow:0 1px 6px rgba(0,0,0,.55)}
+.gate .gate-langs .langs{display:flex;justify-content:center;flex-wrap:nowrap;padding:.3rem;border:1px solid rgba(240,204,115,.7);border-radius:999px;background:rgba(74,8,18,.88);box-shadow:0 8px 28px rgba(0,0,0,.35),0 0 18px rgba(240,204,115,.12)}
+.gate .gate-langs .lang-btn{background:transparent;border:1.5px solid transparent;color:var(--hero-ink);min-height:44px;padding:.45rem .95rem;font-weight:600}
+.gate .gate-langs .lang-btn[aria-pressed="true"]{background:var(--h-gold-hi);color:var(--hero-bg);border-color:var(--shine);box-shadow:0 0 0 3px rgba(240,204,115,.18),0 0 18px rgba(240,204,115,.72);transform:scale(1.04)}
+.gate .gate-langs .lang-btn:focus-visible{outline:3px solid var(--shine);outline-offset:2px}
+.gate .gate-langs .lang-btn:not([aria-pressed="true"]):hover{border-color:var(--h-gold-hi);background:rgba(240,204,115,.12)}
 .gate.open .gate-langs{opacity:0;pointer-events:none}
 .gate.open .gate-inner{opacity:0;transform:scale(.92) translateY(-20px);pointer-events:none}
 .gate.open .door.l{animation:doorL 2.4s cubic-bezier(.55,0,.35,1) .15s forwards}
@@ -127,8 +131,9 @@ body.opened .mknot .tl2{stroke-dashoffset:0}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1.5px;background:var(--h-gold-hi);transform:scaleX(0);transition:transform .35s var(--ease)}
 .nav a:hover::after{transform:none}
 .bar .langs{margin-left:auto;display:flex;gap:.25rem}
-.lang-btn{background:transparent;border:1px solid rgba(240,204,115,.35);color:var(--hero-ink);border-radius:999px;padding:.2rem .7rem;font-size:.95rem;min-height:36px;transition:background .3s,color .3s}
-.lang-btn[aria-pressed="true"]{background:var(--h-gold-hi);color:#3A0A12;border-color:var(--h-gold-hi)}
+.lang-btn{background:transparent;border:1.5px solid rgba(240,204,115,.55);color:var(--hero-ink);border-radius:999px;padding:.2rem .7rem;font-size:.95rem;min-height:36px;transition:background .3s,color .3s,box-shadow .3s,border-color .3s,transform .3s}
+.lang-btn[aria-pressed="true"]{background:var(--h-gold-hi);color:#3A0A12;border-color:var(--shine);box-shadow:0 0 0 2px rgba(240,204,115,.22),0 0 12px rgba(240,204,115,.5);font-weight:700}
+.lang-btn:hover{border-color:var(--h-gold-hi)}
 .lang-btn .full{display:none}
 .gate .lang-btn .full{display:inline}.gate .lang-btn .short{display:none}
 .snd{width:40px;height:40px;border-radius:50%;border:1px solid rgba(240,204,115,.45);background:transparent;color:var(--h-gold-hi);display:grid;place-items:center;flex:none}
@@ -514,7 +519,10 @@ footer .nim-village{font-size:clamp(.72rem,1.2vw,.86rem);color:var(--h-gold-hi);
     <p class="hint" data-i18n="hint"></p>
     <div class="diyas" aria-hidden="true"><svg class="diya" width="34" height="34"><use href="#diya"/></svg><svg class="diya" width="34" height="34"><use href="#diya"/></svg></div>
   </div>
-  <div class="langs gate-langs" role="group" aria-label="Language"></div>
+  <div class="gate-langs">
+    <p class="gate-langs-label" data-i18n="language"></p>
+    <div class="langs" role="group" aria-label="Language"></div>
+  </div>
 </div>
 
 <header class="bar">
@@ -783,6 +791,7 @@ const STR = {
   mono:{en:"R ✦ R",gu:"ઋ ✦ રા",hi:"रु ✦ रा"},
   open:{en:"Open the invitation",gu:"કંકોત્રી ખોલો",hi:"निमंत्रण खोलें"},
   hint:{en:"Turn your sound on for music",gu:"સંગીત માટે અવાજ ચાલુ રાખો",hi:"संगीत के लिए ध्वनि चालू रखें"},
+  language:{en:"Choose language",gu:"ભાષા પસંદ કરો",hi:"भाषा चुनें"},
   nav_story:{en:"Our story",gu:"અમારી કહાની",hi:"हमारी कहानी"},
   nav_events:{en:"Celebrations",gu:"પ્રસંગો",hi:"समारोह"},
   nav_games:{en:"Games",gu:"રમતો",hi:"खेल"},
