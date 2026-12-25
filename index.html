@@ -183,6 +183,8 @@ body.opened .mandala{opacity:.22;transform:none}
 .m-inner{animation:spin 100s linear infinite reverse;transform-box:fill-box;transform-origin:center}
 @keyframes spin{to{transform:rotate(360deg)}}
 .hero-c{position:relative;z-index:3;max-width:42rem;will-change:transform,opacity}
+.hero-c::before{content:"";position:absolute;inset:-1.4rem -1rem;border:1px solid rgba(240,204,115,.58);border-radius:48% 48% 16px 16px;box-shadow:inset 0 0 0 5px rgba(240,204,115,.07),0 0 36px rgba(240,204,115,.12);pointer-events:none;z-index:-1}
+.hero-c::after{content:"✿";position:absolute;top:-2.15rem;left:50%;translate:-50% 0;display:grid;place-items:center;width:2rem;height:2rem;border:1px solid rgba(240,204,115,.65);border-radius:50%;background:var(--hero-bg);color:var(--h-gold-hi);font-size:1.1rem;pointer-events:none}
 .seq{opacity:0;transform:translateY(16px)}
 body.opened .seq{animation:rise 1.1s var(--ease) forwards;animation-delay:calc(var(--i) * .3s + 1.4s)}
 @keyframes rise{to{opacity:1;transform:none}}
@@ -204,10 +206,10 @@ body.opened .ch{animation:drop .9s cubic-bezier(.3,1.6,.5,1) forwards,glint 7s e
 .bell{position:absolute;right:7%;z-index:4;width:56px;background:none;border:0;padding:0;transform-origin:50% 0}
 .bell.ring{animation:swing 2.2s cubic-bezier(.3,.1,.3,1)}
 @keyframes swing{10%{transform:rotate(24deg)}25%{transform:rotate(-18deg)}40%{transform:rotate(12deg)}55%{transform:rotate(-8deg)}70%{transform:rotate(4deg)}85%{transform:rotate(-2deg)}}
-.bell-note{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:calc(7% - 25px);width:106px;z-index:5;color:var(--shine);text-align:center;transform:none;pointer-events:none;transition:opacity .6s;font-family:var(--body);font-size:.9rem;font-weight:600;line-height:1.35;text-shadow:0 1px 5px rgba(0,0,0,.8)}
-.bell-note svg{margin:2px auto 0;transform:rotate(180deg);filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.bell-note{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:.4rem;width:max-content;max-width:calc(100vw - 3rem);margin:0 auto 1rem;padding:.35rem .85rem;border:1px solid rgba(240,204,115,.7);border-radius:999px;background:rgba(74,8,18,.82);color:var(--shine);text-align:center;pointer-events:none;transition:opacity .6s;font-family:var(--body);font-size:.95rem;font-weight:600;line-height:1.35;text-shadow:0 1px 5px rgba(0,0,0,.8);box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.bell-point{font-size:1.25em;line-height:1}
 .bell-note.hide{opacity:0}
-@media (max-width:600px){.bell{right:5%;width:46px}.bell-note{top:calc(8px + env(safe-area-inset-top,0px));right:calc(5% - 22px);width:90px;font-size:.82rem}}
+@media (max-width:600px){.bell{right:5%;width:46px}.bell-note{font-size:.9rem}}
 .cue{position:absolute;bottom:calc(3.2rem + env(safe-area-inset-bottom,0px));left:50%;translate:-50% 0;z-index:3;color:var(--h-gold-hi);animation:bob 2s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(8px)}}
 
@@ -247,6 +249,8 @@ main{overflow-x:hidden;overflow-x:clip}
 @keyframes tick{from{transform:translateY(-70%);opacity:0}}
 .ulabel{font-size:.95rem;color:var(--muted)}
 .cd-note{text-align:center;margin-top:1.4rem;transform:rotate(-2deg)}
+.cd .btn.cd-calendar{display:flex;width:max-content;max-width:100%;min-height:52px;align-items:center;justify-content:center;margin:1.5rem auto 0;padding:.65rem 1.35rem;background:var(--maroon);border-color:var(--maroon);color:var(--surface);font-weight:600;box-shadow:0 4px 0 rgba(58,10,18,.16)}
+.cd .btn.cd-calendar:hover{background:var(--maroon);border-color:var(--maroon);color:var(--surface);filter:brightness(1.12);transform:translateY(-2px)}
 .cd-done{text-align:center;font-size:1.4rem;color:var(--maroon)}
 
 /* Story */
@@ -602,9 +606,9 @@ footer .nim-village{font-size:clamp(.72rem,1.2vw,.86rem);color:var(--h-gold-hi);
         <circle cx="28" cy="180" r="5" fill="#7B1426"/>
       </svg>
     </button>
-    <div class="bell-note note" id="bellNote"><span data-i18n="ring"></span><svg width="60" height="34" viewBox="0 0 60 34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 30C14 6 34 4 52 8M44 2l9 6-8 6"/></svg></div>
     <svg class="mandala" id="mandala" viewBox="-200 -200 400 400" aria-hidden="true"></svg>
     <div class="hero-c" id="heroC">
+      <div class="bell-note note seq" id="bellNote" style="--i:0"><span data-i18n="ring"></span><span class="bell-point" aria-hidden="true">👉</span></div>
       <p class="om seq" style="--i:0" data-i18n="ganesh"></p>
       <p class="om seq" style="--i:0;margin-top:.2rem" data-i18n="khodiyar"></p>
       <h2 class="names gu-disp" id="names"></h2>
@@ -626,6 +630,7 @@ footer .nim-village{font-size:clamp(.72rem,1.2vw,.86rem);color:var(--h-gold-hi);
       <div class="head reveal"><h2 class="sec-title gu-disp" data-i18n="cd_title"></h2><svg class="swash" viewBox="0 0 230 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 14C40 4 70 20 112 10S180 4 226 12"/></svg></div>
       <div class="units" id="units"></div>
       <p class="note cd-note" data-i18n="cd_note"></p>
+      <a class="btn cd-calendar" id="weddingCalBtn" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-i18n="cal_wedding"></span></a>
       <p class="cd-done" id="cdDone" hidden data-i18n="cd_done"></p>
     </div>
   </section>
@@ -828,6 +833,7 @@ const STR = {
   scratch:{en:"scratch to see the date",gu:"તારીખ જોવા અહીં ઘસો",hi:"तारीख देखने के लिए यहाँ स्क्रैच करें"},
   tapflowers:{en:"tap anywhere up here for a shower of flowers",gu:"ફૂલોના વરસાદ માટે અહીં ક્યાંય પણ સ્પર્શ કરો",hi:"फूलों की वर्षा के लिए यहाँ कहीं भी टैप करें"},
   ring:{en:"ring the bell!",gu:"ઘંટ વગાડો!",hi:"घंटी बजाएं!"},
+  cal_wedding:{en:"Add wedding to calendar",gu:"લગ્ન કેલેન્ડરમાં ઉમેરો",hi:"शादी को कैलेंडर में जोड़ें"},
   cd_title:{en:"The auspicious hour approaches",gu:"શુભ ઘડી નજીક આવી રહી છે",hi:"शुभ घड़ी करीब आ रही है"},
   cd_note:{en:"(yes, we’re counting too)",gu:"(હા, અમે પણ ગણીએ છીએ!)",hi:"(हाँ, हम भी गिन रहे हैं)"},
   d:{en:"Days",gu:"દિવસ",hi:"दिन"}, h:{en:"Hours",gu:"કલાક",hi:"घंटे"},
@@ -1130,6 +1136,7 @@ function setLang(l){
     INI[lang].forEach(([w,i]) => { html = html.split(w).join(`<span class="ini">${i}</span>${w.slice(i.length)}`); });
     $("#storyText").innerHTML = html; }
   renderNames(); renderUnits(); renderChips(); renderEvents(); renderGallery(); renderContact(); Scratch.label(); Mehendi.lang(); Diyas.label();
+  $("#weddingCalBtn").href = gcal(WEDDING.events.find(e => e.key === "hast"), t("title"));
   $("#waBtn").href = `https://wa.me/${(WEDDING.contact||"").replace(/\D/g,"")}?text=${encodeURIComponent(t("wa_text"))}`;
   requestAnimationFrame(layoutTL);
 }
@@ -1359,10 +1366,10 @@ function ftime(hm){
   return `${h12} ${H < 12 ? "am" : "pm"} (${["morning","afternoon","evening","night"][p]})`;
 }
 const seen = new Set();
-function gcal(e){
+function gcal(e, title = `${STR["ev_"+e.key].en} · Rutvik & Radhika`){
   const s = new Date(`${e.date}T${e.time}:00+05:30`), en = new Date(s.getTime()+3*36e5);
   const f = d => d.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
-  return "https://calendar.google.com/calendar/render?" + new URLSearchParams({action:"TEMPLATE",text:`${STR["ev_"+e.key].en} · Rutvik & Radhika`,dates:`${f(s)}/${f(en)}`,location:[e.venue&&e.venue.en,e.address&&(e.address.en||e.address)].filter(Boolean).join(", "),details:"Rutvik & Radhika’s wedding"});
+  return "https://calendar.google.com/calendar/render?" + new URLSearchParams({action:"TEMPLATE",text:title,dates:`${f(s)}/${f(en)}`,location:[e.venue&&e.venue.en,e.address&&(e.address.en||e.address)].filter(Boolean).join(", "),details:"Rutvik & Radhika’s wedding"});
 }
 let DAY = "all";
 const FLOWER = `<svg class="fl8" viewBox="-20 -20 40 40" aria-hidden="true">${Array.from({length:8},(_,i)=>`<path class="pt" d="M0 -5C6 -9 6 -16 0 -19C-6 -16 -6 -9 0 -5Z" transform="rotate(${i*45})"/>`).join("")}${Array.from({length:8},(_,i)=>`<path class="pt in" d="M0 -4C3.5 -7 3.5 -11 0 -13C-3.5 -11 -3.5 -7 0 -4Z" transform="rotate(${i*45+22.5})"/>`).join("")}<circle class="ctr" r="4.5"/></svg>`;
