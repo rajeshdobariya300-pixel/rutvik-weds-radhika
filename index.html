@@ -200,18 +200,24 @@ body.opened .ch{animation:drop .9s cubic-bezier(.3,1.6,.5,1) forwards,glint 7s e
 @keyframes drop{to{opacity:1;transform:none}}
 @keyframes glint{0%,86%,100%{color:var(--h-gold-hi)}92%{color:var(--shine);text-shadow:0 0 26px var(--h-gold-hi)}}
 .invite{font-size:clamp(1.05rem,2.6vw,1.3rem);max-width:32rem;margin:0 auto;opacity:.92}
-.scratch{position:relative;display:inline-block;margin-top:1.8rem;padding:.9rem 1.6rem;border:1.5px dashed var(--h-gold);border-radius:14px;min-width:min(330px,86vw)}
+.scratch{position:relative;display:block;width:fit-content;max-width:100%;margin:1.8rem auto 0;padding:1rem 1.6rem;border:2px solid var(--h-gold-hi);border-radius:16px;min-width:min(330px,86vw);background:rgba(90,11,24,.72);box-shadow:0 0 0 4px rgba(240,204,115,.1),0 8px 25px rgba(0,0,0,.26);animation:scratchGlow 2.6s ease-in-out infinite}
+@keyframes scratchGlow{50%{box-shadow:0 0 0 7px rgba(240,204,115,.18),0 10px 30px rgba(0,0,0,.32)}}
 .scratch .hdate{font-size:clamp(1.3rem,4.5vw,1.9rem);color:var(--h-gold-hi);line-height:1.3}
 .scratch canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:13px;cursor:grab;touch-action:none;transition:opacity .8s}
 .scratch.done canvas{opacity:0;pointer-events:none}
+.hero .btn.hero-calendar{display:flex;width:max-content;max-width:100%;min-height:48px;align-items:center;justify-content:center;margin:1rem auto 0;padding:.55rem 1.2rem;background:var(--h-gold-hi);border-color:var(--h-gold-hi);color:var(--hero-bg);font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.hero .btn.hero-calendar:hover{background:var(--shine);border-color:var(--shine);color:var(--hero-bg);transform:translateY(-2px)}
 .hero .note{color:var(--h-gold-hi);margin-top:1.2rem;opacity:.85}
-.bell{position:absolute;right:7%;z-index:4;width:56px;background:none;border:0;padding:0;transform-origin:50% 0}
+.bell-row{position:relative;z-index:4;display:flex;align-items:center;justify-content:center;gap:.45rem;width:max-content;max-width:100%;margin:0 auto 1rem}
+.bell{position:relative;top:auto;right:auto;flex:none;width:38px;height:48px;background:none;border:0;padding:0;transform-origin:50% 0}
+.bell svg{width:100%;height:100%}
 .bell.ring{animation:swing 2.2s cubic-bezier(.3,.1,.3,1)}
 @keyframes swing{10%{transform:rotate(24deg)}25%{transform:rotate(-18deg)}40%{transform:rotate(12deg)}55%{transform:rotate(-8deg)}70%{transform:rotate(4deg)}85%{transform:rotate(-2deg)}}
-.bell-note{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:.4rem;width:max-content;max-width:calc(100vw - 3rem);margin:0 auto 1rem;padding:.35rem .85rem;border:1px solid rgba(240,204,115,.7);border-radius:999px;background:rgba(74,8,18,.82);color:var(--shine);text-align:center;pointer-events:none;transition:opacity .6s;font-family:var(--body);font-size:.95rem;font-weight:600;line-height:1.35;text-shadow:0 1px 5px rgba(0,0,0,.8);box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.bell-note{position:relative;display:flex;align-items:center;justify-content:center;gap:.4rem;width:max-content;max-width:calc(100vw - 5rem);margin:0;padding:.35rem .85rem;border:1px solid rgba(240,204,115,.7);border-radius:999px;background:rgba(74,8,18,.82);color:var(--shine);text-align:center;pointer-events:none;transition:opacity .6s;font-family:var(--body);font-size:.95rem;font-weight:600;line-height:1.35;text-shadow:0 1px 5px rgba(0,0,0,.8);box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.hero .bell-note{margin:0}
 .bell-point{font-size:1.25em;line-height:1}
 .bell-note.hide{opacity:0}
-@media (max-width:600px){.bell{right:5%;width:46px}.bell-note{font-size:.9rem}}
+@media (max-width:600px){.bell-note{font-size:.9rem}}
 body[data-lang="gu"] .bell-note{font-size:.95rem}
 @media (max-width:600px){body[data-lang="gu"] .bell-note{font-size:.9rem}}
 .cue{position:absolute;bottom:calc(3.2rem + env(safe-area-inset-bottom,0px));left:50%;translate:-50% 0;z-index:3;color:var(--h-gold-hi);animation:bob 2s ease-in-out infinite}
@@ -600,19 +606,21 @@ footer .nim-village{font-size:clamp(.72rem,1.2vw,.86rem);color:var(--h-gold-hi);
 <main>
   <section class="hero" id="home">
     <svg class="toran" id="toran" aria-hidden="true"></svg>
-    <button class="bell" id="bell" aria-label="Ring the temple bell">
-      <svg viewBox="0 0 56 190" aria-hidden="true">
-        <path d="M28 0V128" stroke="#7B1426" stroke-width="2"/>
-        <circle cx="28" cy="128" r="5" fill="none" stroke="#7B1426" stroke-width="2.4"/>
-        <path d="M28 134C14 134 11 150 11 162L5 172H51L45 162C45 150 42 134 28 134Z" fill="#D9AA3F"/>
-        <path d="M28 134C20 136 18 150 18 162L14 172H24C22 160 22 144 28 134Z" fill="#F0CC73" opacity=".7"/>
-        <path d="M5 172H51" stroke="#7B1426" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="28" cy="180" r="5" fill="#7B1426"/>
-      </svg>
-    </button>
     <svg class="mandala" id="mandala" viewBox="-200 -200 400 400" aria-hidden="true"></svg>
     <div class="hero-c" id="heroC">
-      <div class="bell-note note seq" id="bellNote" style="--i:0"><span data-i18n="ring"></span><span class="bell-point" aria-hidden="true">👉</span></div>
+      <div class="bell-row seq" style="--i:0">
+        <div class="bell-note note" id="bellNote"><span data-i18n="ring"></span><span class="bell-point" aria-hidden="true">👉</span></div>
+        <button class="bell" id="bell" aria-label="Ring the temple bell">
+          <svg viewBox="0 118 56 72" aria-hidden="true">
+            <path d="M28 0V128" stroke="#7B1426" stroke-width="2"/>
+            <circle cx="28" cy="128" r="5" fill="none" stroke="#7B1426" stroke-width="2.4"/>
+            <path d="M28 134C14 134 11 150 11 162L5 172H51L45 162C45 150 42 134 28 134Z" fill="#D9AA3F"/>
+            <path d="M28 134C20 136 18 150 18 162L14 172H24C22 160 22 144 28 134Z" fill="#F0CC73" opacity=".7"/>
+            <path d="M5 172H51" stroke="#7B1426" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="28" cy="180" r="5" fill="#7B1426"/>
+          </svg>
+        </button>
+      </div>
       <p class="om seq" style="--i:0" data-i18n="ganesh"></p>
       <p class="om seq" style="--i:0;margin-top:.2rem" data-i18n="khodiyar"></p>
       <h2 class="names gu-disp" id="names"></h2>
@@ -622,7 +630,8 @@ footer .nim-village{font-size:clamp(.72rem,1.2vw,.86rem);color:var(--h-gold-hi);
         <canvas id="scratchCv" aria-hidden="true"></canvas>
         <span class="sc-label" id="scLabel" aria-hidden="true"></span>
       </div>
-      <p class="note seq" style="--i:5" data-i18n="tapflowers"></p>
+      <a class="btn hero-calendar seq" style="--i:5" id="heroCalBtn" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-i18n="cal_wedding"></span></a>
+      <p class="note seq" style="--i:6" data-i18n="tapflowers"></p>
     </div>
     <a class="cue" href="#countdown" aria-label="Scroll down"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9l6 6 6-6"/></svg></a>
   </section>
@@ -1140,7 +1149,9 @@ function setLang(l){
     INI[lang].forEach(([w,i]) => { html = html.split(w).join(`<span class="ini">${i}</span>${w.slice(i.length)}`); });
     $("#storyText").innerHTML = html; }
   renderNames(); renderUnits(); renderChips(); renderEvents(); renderGallery(); renderContact(); Scratch.label(); Mehendi.lang(); Diyas.label();
-  $("#weddingCalBtn").href = gcal(WEDDING.events.find(e => e.key === "hast"), t("title"));
+  const weddingCalendarUrl = gcal(WEDDING.events.find(e => e.key === "hast"), t("title"));
+  $("#weddingCalBtn").href = weddingCalendarUrl;
+  $("#heroCalBtn").href = weddingCalendarUrl;
   $("#waBtn").href = `https://wa.me/${(WEDDING.contact||"").replace(/\D/g,"")}?text=${encodeURIComponent(t("wa_text"))}`;
   requestAnimationFrame(layoutTL);
 }
