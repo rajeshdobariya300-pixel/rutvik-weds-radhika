@@ -346,6 +346,8 @@ body[data-lang="gu"] .story-text .ini{font-family:'Rasa',serif;font-weight:600}
 .btn{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--gold);color:var(--gold);background:transparent;padding:.45rem 1.1rem;border-radius:999px;text-decoration:none;min-height:44px;font-size:1rem;transition:background .3s,color .3s,transform .2s}
 .btn:hover{background:var(--gold);color:var(--surface)}
 .btn:active{transform:scale(.95)}
+.card .acts .btn{min-height:48px;background:var(--maroon);border-color:var(--maroon);color:var(--surface);font-weight:600;box-shadow:0 3px 0 rgba(58,10,18,.16)}
+.card .acts .btn:hover{background:var(--maroon);color:var(--surface);filter:brightness(1.12);transform:translateY(-2px)}
 .btn.solid{background:var(--maroon);border-color:var(--maroon);color:var(--surface)}
 .btn.solid:hover{filter:brightness(1.1);background:var(--maroon)}
 @media (min-width:760px){
@@ -428,7 +430,8 @@ body[data-lang="gu"] .story-text .ini{font-family:'Rasa',serif;font-weight:600}
 .ph{position:absolute;inset:0;display:grid;place-items:center;color:#7B1426}
 .pol:nth-child(odd) .ph{background:radial-gradient(circle,rgba(25,58,112,.35) 2px,transparent 2.6px) 0 0/16px 16px}
 .pol:nth-child(even) .ph{background:repeating-linear-gradient(45deg,transparent 0 10px,rgba(25,58,112,.3) 10px 11px)}
-.gal-note{text-align:center;margin-top:2.2rem;transform:rotate(-2deg)}
+.gal-note{display:table;text-align:center;margin:1.8rem auto 0;padding:.55rem 1.1rem;border:1.5px solid var(--gold);border-radius:999px;background:var(--maroon);color:var(--surface);font-family:var(--body);font-size:.95rem;font-weight:600;box-shadow:0 4px 12px rgba(58,10,18,.16)}
+.gal-note::before{content:"↻";display:inline-block;margin-right:.5rem;color:var(--gold-hi);font-size:1.2em;vertical-align:-.05em}
 dialog{border:0;padding:0;background:transparent;max-width:94vw;max-height:90vh}
 dialog::backdrop{background:rgba(20,2,5,.9)}
 dialog img{max-height:84vh;width:auto;border:8px solid #fffaf0;border-bottom-width:40px}
